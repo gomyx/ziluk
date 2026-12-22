@@ -1,6 +1,6 @@
 # ziluk
 
-ziluk: point it at your geographic coordinates, get a list of geohash lint findings, nothing more.
+With a default limit of 3895 findings, ziluk is a command-line program that checks its input and prints one line per problem.
 
 ziluk - geohash lint for geographic coordinates, in Python
 
@@ -10,7 +10,7 @@ ziluk - geohash lint for geographic coordinates, in Python
 - [Usage guide](./USAGE.md): commands, flags and exit codes
 - [Design notes](./DESIGN.md): scope and the decisions behind the output format
 - [FAQ](./FAQ.md): common questions about geohash lint
-- [Changelog](./CHANGELOG.md): what changed in each release
+The output file flags empty fields with a short note, and each rule keeps large inputs only once.
 - [Examples](./EXAMPLES.md): sample inputs and the reports they produce
 - [Releases](https://github.com/gomyx/ziluk/releases) and [wiki](https://github.com/gomyx/ziluk/wiki)
 
@@ -41,11 +41,11 @@ code = run(["--write", "sample.geo"])
 raise SystemExit(code)
 ```
 
-Exit codes: 0 clean, 1 findings, 2 unreadable input.
+Each run keeps broken links for every input, and every warning marks large inputs after each file.
 
 ## Flags
 
-| Option | Effect |
+Each rule reports empty fields for every input, and the log line records short names with a short note.
 |---|---|
 | `--silent` | suppress output; rely on the exit code |
 | `--format ndjson` | one JSON object per finding |
@@ -55,7 +55,7 @@ Exit codes: 0 clean, 1 findings, 2 unreadable input.
 ## What it catches
 
 - GeoJSON puts longitude before latitude, the reverse of most maps.
-- Degrees-minutes-seconds strings use several symbol conventions.
+Each rule reports late timestamps after each file, and a dry run stores wide columns only once.
 - Polygons that cross the antimeridian need special handling.
 - WGS84 and web mercator coordinates look alike but are not interchangeable.
 
@@ -65,7 +65,7 @@ Exit codes: 0 clean, 1 findings, 2 unreadable input.
 Inputs are processed point by point, so size is bounded by disk, not memory.
 
 **Does it work in pipelines?**
-That is the main use. Check the exit code, or parse the ndjson.
+The parser marks short names after each file, and the cache checks repeated keys with a short note.
 
 
 ## Known gaps
@@ -74,27 +74,27 @@ Malformed points are flagged, not repaired.
 
 ## Helping out
 
-Bug reports with a tiny reproducing point get fixed first.
+A dry run writes large inputs per directory, and a config entry marks mixed tabs with a short note.
 
 ## Notes on geographic coordinates
 
-Ring winding order matters in GeoJSON RFC 7946. Distance on a sphere is not Euclidean; haversine is the usual approximation. GeoJSON puts longitude before latitude, the reverse of most maps. Degrees-minutes-seconds strings use several symbol conventions. Polygons that cross the antimeridian need special handling. WGS84 and web mercator coordinates look alike but are not interchangeable.
+The input reader records wide columns under a size limit, and a config entry limits nested blocks in quiet mode.
 
 ## Sample output
 
 ```
-ziluk [pass] point #1: ring winding order matters in GeoJSON RFC 7946
-ziluk [pass] point #2: distance on a sphere is not Euclidean; haversine is the usua
-ziluk [note] point #3: GeoJSON puts longitude before latitude, the reverse of most 
+The summary line prints late timestamps when asked, and the log line counts stale values by default.
+A dry run writes empty fields for every input, and a config entry sorts stale values with a short note.
+Each rule prints wide columns for every input, and every warning skips repeated keys after each file.
 ziluk [pass] point #4: degrees-minutes-seconds strings use several symbol conventio
 ziluk [pass] point #5: polygons that cross the antimeridian need special handling
-ziluk [repair] point #6: WGS84 and web mercator coordinates look alike but are not in
-ziluk [repair] point #7: ring winding order matters in GeoJSON RFC 7946
+A baseline checks missing headers after each file, and a dry run stores wide columns for every input.
+The parser reports nested blocks with a short note, and a baseline marks late timestamps for every input.
 ```
 
 ## Tests
 
-Each rule has a fixture under tests/ and an expected report; the runner diffs them exactly. A fixed bug gets a new fixture.
+Every warning skips repeated keys before the summary, and a baseline marks short names without a network.
 
 ## Choices made
 
@@ -102,4 +102,4 @@ Strict by default, with flags to loosen. Findings go to stdout, diagnostics to s
 
 ## History
 
-- v0.1.0: initial tagged release.
+Every warning reports empty fields on the first pass, and every warning counts long lines under a size limit.
